@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS enrollments;
+DROP TABLE IF EXISTS students;
+DROP TABLE IF EXISTS departments;
+CREATE TABLE departments (id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name VARCHAR(80) UNIQUE NOT NULL);
+CREATE TABLE students (id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(120) UNIQUE NOT NULL, department_id INTEGER REFERENCES departments(id));
+CREATE TABLE courses (id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, code VARCHAR(12) UNIQUE NOT NULL, title VARCHAR(120) NOT NULL);
+CREATE TABLE enrollments (student_id INTEGER REFERENCES students(id) ON DELETE CASCADE, course_id INTEGER REFERENCES courses(id) ON DELETE CASCADE, enrolled_at DATE DEFAULT CURRENT_DATE, PRIMARY KEY (student_id, course_id));
+INSERT INTO departments (name) VALUES ('Computer Science'), ('Electronics');
+INSERT INTO students (name, email, department_id) VALUES ('Harsh Verma', 'harsh@example.com', 1), ('Riya Sharma', 'riya@example.com', 1);
+INSERT INTO courses (code, title) VALUES ('BD101', 'Backend Development'), ('DB102', 'Database Systems');
+INSERT INTO enrollments (student_id, course_id) VALUES (1, 1), (1, 2), (2, 1);
+SELECT s.name, d.name AS department, c.code, c.title FROM enrollments e JOIN students s ON s.id = e.student_id JOIN departments d ON d.id = s.department_id JOIN courses c ON c.id = e.course_id ORDER BY s.name;
+SELECT c.code, COUNT(e.student_id) AS enrolled_students FROM courses c LEFT JOIN enrollments e ON e.course_id = c.id GROUP BY c.id, c.code ORDER BY c.code;

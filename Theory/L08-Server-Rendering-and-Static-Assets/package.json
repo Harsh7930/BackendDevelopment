@@ -1,0 +1,6 @@
+{
+  "name": "lecture-08-server-rendering",
+  "private": true,
+  "scripts": { "start": "node express_app.js" },
+  "dependencies": { "ejs": "^3.1.10", "express": "^4.21.2" }
+}
