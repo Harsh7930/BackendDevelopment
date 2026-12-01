@@ -17,6 +17,7 @@ This repository contains my Backend Development class theory work and laboratory
   - [Lecture 28: Integrating Third-Party APIs and Services](Theory/L28-Integrating-Third-Party-APIs-and-Services/)
   - [Lecture 29: Testing and Debugging Django Applications](Theory/L29-Testing-and-Debugging-Django-Applications/)
   - [Assignment 01: Notes App](Theory/Assignment-1-Notes-App/)
+  - [Assignment 02: PostgreSQL JSONB](Theory/Assignment-2-PostgreSQL-JSONB/)
 - [Lab](Lab/) — laboratory experiments and backend projects.
   - [Experiment 05: jQuery Learning Path](Lab/exp05/)
   - [Experiment 07 & 08: ES6, DOM, and Events](Lab/Exp%2007%20%26%2008/)
