@@ -23,6 +23,7 @@ This repository contains my Backend Development class theory work and laboratory
   - [Experiment 12, Part A: Node.js, Express, and EJS](Lab/Exp%2012/Exp%2012/parta/) — Express practice project.
   - [Experiment 12, Part B: Sessions and Cookies](Lab/Exp%2012/Exp%2012/partb/) — session-management project files.
   - [Experiment 13: Mongoose User Management](Lab/EXP%2013/mongoose-demo/)
+  - [Experiment 15: Django To-Do App](Lab/Experiment15_Django_Todo_App/) — Django CRUD application.
 
 ## Published site
 
